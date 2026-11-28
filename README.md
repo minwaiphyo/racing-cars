@@ -1,6 +1,6 @@
 # racing-cars
 
-A 2D autonomous racing simulator built with Python, Pygame, and NumPy. Each car uses a small neural network to steer from nine wall-distance readings. A population trains through neuroevolution, using checkpoint progress and lap performance to select which networks survive. You can train or replay a saved champion on five courses.
+A 2D autonomous racing simulator built with Python, Pygame, and NumPy that explores reinforcement learning through neuroevolution. Each car uses a small neural network to steer from nine wall-distance readings. Checkpoint progress and lap performance determine which networks survive and seed the next generation. You can train or replay a saved champion on five courses.
 
 ## How to run
 
