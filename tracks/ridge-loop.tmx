@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" orientation="orthogonal" renderorder="right-down" width="1254" height="627" tilewidth="1" tileheight="1" infinite="0" nextlayerid="3" nextobjectid="19">
+ <properties>
+  <property name="road_width" type="int" value="100"/>
+  <property name="ground_color" value="#273931"/>
+  <property name="edge_color" value="#9baa78"/>
+ </properties>
+ <objectgroup id="1" name="Course">
+  <object id="1" name="Route" x="0" y="0"><polygon points="140,493 140,270 140,135 255,92 420,97 535,179 680,200 825,100 1040,105 1120,215 1100,390 1010,490 790,510 555,450 333,520 200,525"/></object>
+  <object id="2" name="Start" x="128" y="423"><point/></object>
+  <object id="3" name="Finish" x="90" y="470" width="100" height="30"/>
+ </objectgroup>
+ <objectgroup id="2" name="Checkpoints" color="#ffb54c">
+  <object id="4" name="1" x="80" y="226" width="120" height="16"/>
+  <object id="5" name="2" x="204" y="49" width="16" height="120"/>
+  <object id="6" name="3" x="364" y="37" width="16" height="120"/>
+  <object id="7" name="4" x="510" y="102" width="16" height="120"/>
+  <object id="8" name="5" x="666" y="127" width="16" height="120"/>
+  <object id="9" name="6" x="811" y="57" width="16" height="120"/>
+  <object id="10" name="7" x="970" y="46" width="16" height="120"/>
+  <object id="11" name="8" x="1040" y="190" width="120" height="16"/>
+  <object id="12" name="9" x="1040" y="348" width="120" height="16"/>
+  <object id="13" name="10" x="993" y="417" width="16" height="120"/>
+  <object id="14" name="11" x="835" y="443" width="16" height="120"/>
+  <object id="15" name="12" x="676" y="423" width="16" height="120"/>
+  <object id="16" name="13" x="516" y="408" width="16" height="120"/>
+  <object id="17" name="14" x="360" y="447" width="16" height="120"/>
+  <object id="18" name="15" x="200" y="460" width="16" height="120"/>
+ </objectgroup>
+</map>
