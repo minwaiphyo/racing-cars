@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="520" viewBox="0 0 860 520" role="img" aria-labelledby="title description">
+  <title id="title">Racing Cars neural network architecture</title>
+  <desc id="description">Nine ray-distance inputs connect to each of twenty tanh hidden neurons. Every hidden neuron connects to four independent binary control outputs: forward, reverse, left, and right.</desc>
+  <rect x="1" y="1" width="858" height="518" rx="16" fill="#101923" stroke="#354555"/>
+  <g font-family="system-ui, sans-serif">
+    <g text-anchor="middle" font-size="20" font-weight="700" fill="#f8fafc">
+      <text x="190" y="36">9 inputs</text>
+      <text x="434" y="36">20 hidden neurons</text>
+      <text x="661" y="36">4 outputs</text>
+    </g>
+    <g text-anchor="middle" font-size="13" fill="#bbcbd9">
+      <text x="190" y="59">Normalized wall distances</text>
+      <text x="434" y="59">tanh activation</text>
+      <text x="661" y="59">Independent binary controls</text>
+    </g>
+    <!-- Every input connects to every hidden neuron. -->
+    <g stroke="#74c2f3" stroke-opacity=".13" stroke-width="1" fill="none">
+      <path d="M190 129L434 94 M190 129L434 113 M190 129L434 132 M190 129L434 151 M190 129L434 170 M190 129L434 189 M190 129L434 208 M190 129L434 227 M190 129L434 246 M190 129L434 265 M190 129L434 284 M190 129L434 303 M190 129L434 322 M190 129L434 341 M190 129L434 360 M190 129L434 379 M190 129L434 398 M190 129L434 417 M190 129L434 436 M190 129L434 455"/>
+      <path d="M190 165L434 94 M190 165L434 113 M190 165L434 132 M190 165L434 151 M190 165L434 170 M190 165L434 189 M190 165L434 208 M190 165L434 227 M190 165L434 246 M190 165L434 265 M190 165L434 284 M190 165L434 303 M190 165L434 322 M190 165L434 341 M190 165L434 360 M190 165L434 379 M190 165L434 398 M190 165L434 417 M190 165L434 436 M190 165L434 455"/>
+      <path d="M190 201L434 94 M190 201L434 113 M190 201L434 132 M190 201L434 151 M190 201L434 170 M190 201L434 189 M190 201L434 208 M190 201L434 227 M190 201L434 246 M190 201L434 265 M190 201L434 284 M190 201L434 303 M190 201L434 322 M190 201L434 341 M190 201L434 360 M190 201L434 379 M190 201L434 398 M190 201L434 417 M190 201L434 436 M190 201L434 455"/>
+      <path d="M190 237L434 94 M190 237L434 113 M190 237L434 132 M190 237L434 151 M190 237L434 170 M190 237L434 189 M190 237L434 208 M190 237L434 227 M190 237L434 246 M190 237L434 265 M190 237L434 284 M190 237L434 303 M190 237L434 322 M190 237L434 341 M190 237L434 360 M190 237L434 379 M190 237L434 398 M190 237L434 417 M190 237L434 436 M190 237L434 455"/>
+      <path d="M190 273L434 94 M190 273L434 113 M190 273L434 132 M190 273L434 151 M190 273L434 170 M190 273L434 189 M190 273L434 208 M190 273L434 227 M190 273L434 246 M190 273L434 265 M190 273L434 284 M190 273L434 303 M190 273L434 322 M190 273L434 341 M190 273L434 360 M190 273L434 379 M190 273L434 398 M190 273L434 417 M190 273L434 436 M190 273L434 455"/>
+      <path d="M190 309L434 94 M190 309L434 113 M190 309L434 132 M190 309L434 151 M190 309L434 170 M190 309L434 189 M190 309L434 208 M190 309L434 227 M190 309L434 246 M190 309L434 265 M190 309L434 284 M190 309L434 303 M190 309L434 322 M190 309L434 341 M190 309L434 360 M190 309L434 379 M190 309L434 398 M190 309L434 417 M190 309L434 436 M190 309L434 455"/>
+      <path d="M190 345L434 94 M190 345L434 113 M190 345L434 132 M190 345L434 151 M190 345L434 170 M190 345L434 189 M190 345L434 208 M190 345L434 227 M190 345L434 246 M190 345L434 265 M190 345L434 284 M190 345L434 303 M190 345L434 322 M190 345L434 341 M190 345L434 360 M190 345L434 379 M190 345L434 398 M190 345L434 417 M190 345L434 436 M190 345L434 455"/>
+      <path d="M190 381L434 94 M190 381L434 113 M190 381L434 132 M190 381L434 151 M190 381L434 170 M190 381L434 189 M190 381L434 208 M190 381L434 227 M190 381L434 246 M190 381L434 265 M190 381L434 284 M190 381L434 303 M190 381L434 322 M190 381L434 341 M190 381L434 360 M190 381L434 379 M190 381L434 398 M190 381L434 417 M190 381L434 436 M190 381L434 455"/>
+      <path d="M190 417L434 94 M190 417L434 113 M190 417L434 132 M190 417L434 151 M190 417L434 170 M190 417L434 189 M190 417L434 208 M190 417L434 227 M190 417L434 246 M190 417L434 265 M190 417L434 284 M190 417L434 303 M190 417L434 322 M190 417L434 341 M190 417L434 360 M190 417L434 379 M190 417L434 398 M190 417L434 417 M190 417L434 436 M190 417L434 455"/>
+    </g>
+    <!-- Every hidden neuron connects to every output. -->
+    <g stroke="#e9aa6a" stroke-opacity=".17" stroke-width="1" fill="none">
+      <path d="M434 94L661 151 M434 113L661 151 M434 132L661 151 M434 151L661 151 M434 170L661 151 M434 189L661 151 M434 208L661 151 M434 227L661 151 M434 246L661 151 M434 265L661 151 M434 284L661 151 M434 303L661 151 M434 322L661 151 M434 341L661 151 M434 360L661 151 M434 379L661 151 M434 398L661 151 M434 417L661 151 M434 436L661 151 M434 455L661 151"/>
+      <path d="M434 94L661 229 M434 113L661 229 M434 132L661 229 M434 151L661 229 M434 170L661 229 M434 189L661 229 M434 208L661 229 M434 227L661 229 M434 246L661 229 M434 265L661 229 M434 284L661 229 M434 303L661 229 M434 322L661 229 M434 341L661 229 M434 360L661 229 M434 379L661 229 M434 398L661 229 M434 417L661 229 M434 436L661 229 M434 455L661 229"/>
+      <path d="M434 94L661 307 M434 113L661 307 M434 132L661 307 M434 151L661 307 M434 170L661 307 M434 189L661 307 M434 208L661 307 M434 227L661 307 M434 246L661 307 M434 265L661 307 M434 284L661 307 M434 303L661 307 M434 322L661 307 M434 341L661 307 M434 360L661 307 M434 379L661 307 M434 398L661 307 M434 417L661 307 M434 436L661 307 M434 455L661 307"/>
+      <path d="M434 94L661 385 M434 113L661 385 M434 132L661 385 M434 151L661 385 M434 170L661 385 M434 189L661 385 M434 208L661 385 M434 227L661 385 M434 246L661 385 M434 265L661 385 M434 284L661 385 M434 303L661 385 M434 322L661 385 M434 341L661 385 M434 360L661 385 M434 379L661 385 M434 398L661 385 M434 417L661 385 M434 436L661 385 M434 455L661 385"/>
+    </g>
+    <g fill="#163a51" stroke="#7ed6ff" stroke-width="1.5">
+      <circle cx="190" cy="129" r="8"/>
+      <circle cx="190" cy="165" r="8"/>
+      <circle cx="190" cy="201" r="8"/>
+      <circle cx="190" cy="237" r="8"/>
+      <circle cx="190" cy="273" r="8"/>
+      <circle cx="190" cy="309" r="8"/>
+      <circle cx="190" cy="345" r="8"/>
+      <circle cx="190" cy="381" r="8"/>
+      <circle cx="190" cy="417" r="8"/>
+    </g>
+    <g fill="#193b35" stroke="#82d9bc" stroke-width="1.5">
+      <circle cx="434" cy="94" r="6"/>
+      <circle cx="434" cy="113" r="6"/>
+      <circle cx="434" cy="132" r="6"/>
+      <circle cx="434" cy="151" r="6"/>
+      <circle cx="434" cy="170" r="6"/>
+      <circle cx="434" cy="189" r="6"/>
+      <circle cx="434" cy="208" r="6"/>
+      <circle cx="434" cy="227" r="6"/>
+      <circle cx="434" cy="246" r="6"/>
+      <circle cx="434" cy="265" r="6"/>
+      <circle cx="434" cy="284" r="6"/>
+      <circle cx="434" cy="303" r="6"/>
+      <circle cx="434" cy="322" r="6"/>
+      <circle cx="434" cy="341" r="6"/>
+      <circle cx="434" cy="360" r="6"/>
+      <circle cx="434" cy="379" r="6"/>
+      <circle cx="434" cy="398" r="6"/>
+      <circle cx="434" cy="417" r="6"/>
+      <circle cx="434" cy="436" r="6"/>
+      <circle cx="434" cy="455" r="6"/>
+    </g>
+    <g fill="#4a2f22" stroke="#ffc78f" stroke-width="1.5">
+      <circle cx="661" cy="151" r="9"/>
+      <circle cx="661" cy="229" r="9"/>
+      <circle cx="661" cy="307" r="9"/>
+      <circle cx="661" cy="385" r="9"/>
+    </g>
+    <g fill="#d9e5ef" font-size="13" text-anchor="end">
+      <text x="170" y="133">Ray 1</text>
+      <text x="170" y="169">Ray 2</text>
+      <text x="170" y="205">Ray 3</text>
+      <text x="170" y="241">Ray 4</text>
+      <text x="170" y="277">Ray 5</text>
+      <text x="170" y="313">Ray 6</text>
+      <text x="170" y="349">Ray 7</text>
+      <text x="170" y="385">Ray 8</text>
+      <text x="170" y="421">Ray 9</text>
+    </g>
+    <g fill="#ffe1c0" font-size="14">
+      <text x="680" y="156">Forward</text>
+      <text x="680" y="234">Reverse</text>
+      <text x="680" y="312">Left</text>
+      <text x="680" y="390">Right</text>
+    </g>
+    <path d="M55 479H805" stroke="#354555"/>
+    <text x="430" y="502" text-anchor="middle" fill="#bbcbd9" font-size="13">Fully connected between adjacent layers · 260 weights + 24 biases</text>
+  </g>
+</svg>
