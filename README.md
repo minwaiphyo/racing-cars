@@ -69,6 +69,8 @@ The simulation uses the same rules in both modes. Only interactive mode waits fo
 │   ├── harbor-chicane.tmx
 │   ├── ridge-loop.tmx
 │   └── switchback-circuit.tmx
+├── docs/
+│   └── neural-network.svg     # Network architecture diagram
 └── README.md
 ```
 
@@ -98,6 +100,8 @@ reading = max(hit_distance - car_edge_distance, 0)
 A reading near zero means the boundary is close to the car. A reading of one means the ray reached its full range.
 
 ## Neural network
+
+![Neural network diagram showing nine ray inputs, twenty tanh hidden neurons, and four independent driving controls](docs/neural-network.svg)
 
 Each car has a fully connected, feed-forward `9 → 20 → 4` network. Its 284 trainable parameters comprise 260 weights and 24 biases.
 
