@@ -25,8 +25,9 @@ python.exe .\racing_game.py --track harbor-chicane --car lime
 | --- | --- | --- |
 | `--track` | `original`, `desert-oval`, `harbor-chicane`, `ridge-loop`, `switchback-circuit` | `original` |
 | `--car` | `classic`, `crimson`, `lime` | `classic` |
+| `--headless` | Train without a window or a real-time frame cap | Off |
 
-Liveries share the same handling, collision shape, and track-specific champion save. If the selected track has no save, fresh training starts automatically. When a save exists, choose a mode in the terminal before the game window opens.
+Liveries share the same handling, collision shape, and track-specific champion save. If the selected track has no save, fresh training starts automatically. When a saved champion exists, both launch modes prompt for a mode in the terminal.
 
 | Key | Mode | Behavior |
 | --- | --- | --- |
@@ -34,7 +35,17 @@ Liveries share the same handling, collision shape, and track-specific champion s
 | `W` | Watch champion | Runs the saved network on one car and restarts the run after a lap, crash, or timeout. |
 | `C` | Continue training | Seeds a new population with the saved champion and its mutated copies. |
 
-During training, press **Space** to switch to replay once a champion has been saved.
+During interactive training, press **Space** to switch to replay once a champion has been saved.
+
+### Headless training
+
+```powershell
+python.exe .\racing_game.py --headless --track ridge-loop
+```
+
+With a saved champion, **R** resets and **C** continues training without a window. **W** opens the replay window so you can watch the champion. With no saved champion, fresh headless training starts automatically. Headless mode logs each generation in the terminal. Press **Ctrl+C** to stop and save any improvement.
+
+The simulation uses the same rules in both modes. Only interactive mode waits for the 60 FPS cap. Lap times in either mode still use simulation frames divided by 60.
 
 ## Repository structure
 
@@ -65,7 +76,7 @@ Champion files appear in the project root as `best_brain.pkl` for the original c
 
 ## Simulation and vehicle controls
 
-The main loop targets 60 FPS. On each frame, every active car reads its sensors, evaluates its network, applies the outputs, and updates collision and checkpoint state. The HUD displays generation, best score, elapsed simulation time, best lap, and surviving cars.
+Interactive mode targets 60 FPS. Headless mode advances the same simulation as fast as it can. On each frame, every active car reads its sensors, evaluates its network, applies the outputs, and updates collision and checkpoint state. The HUD displays generation, best score, elapsed simulation time, best lap, and surviving cars.
 
 The vehicle uses a signed speed and heading. Steering adds or subtracts 12 degrees per control update. Forward and reverse change speed by 0.25, with speed limits of 10 forward and 5 in reverse. With neither drive output active, the car decelerates toward zero. Movement projects the speed onto the screen axes using the heading. With zero degrees pointing up, `dx = -speed × sin(heading)` and `dy = -speed × cos(heading)`. A rotated car sprite supplies the pixel mask for track-boundary collisions. Cars are evaluated independently and can overlap each other.
 

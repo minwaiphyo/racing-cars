@@ -5,6 +5,7 @@ import pygame as py
 from pathlib import Path
 import copy
 import os
+import signal
 
 # FILES
 import utils as u
@@ -28,6 +29,7 @@ TILED_TRACKS = {path.stem: path for path in sorted((BASE_DIR / "tracks").glob("*
 parser = argparse.ArgumentParser(description="Train or watch an autonomous racing car.")
 parser.add_argument("--track", choices=("original", *TILED_TRACKS), default="original")
 parser.add_argument("--car", choices=CAR_LIVERIES, default="classic", help="Car livery")
+parser.add_argument("--headless", action="store_true", help="Train without a game window or frame cap.")
 options = parser.parse_args()
 TRACK = options.track
 CAR_IMAGE = CAR_LIVERIES[options.car]
@@ -38,6 +40,11 @@ FPS = 60
 WIDTH = 1254
 HEIGHT = 627
 RUN = True
+
+
+def stop_training(_signum, _frame):
+    global RUN
+    RUN = False
 
 # CARS
 CAR_WIDTH = 20
@@ -84,7 +91,7 @@ TEST_MAP_CHECKPOINTS = [
 # ===================================================================================================================
 # === PROMPT USER WHAT MODE TO GO IN ===
 print("===== RACING CARS ======\n")
-if os.path.exists(SAVE_FILE):
+if SAVE_FILE.exists():
     print("A champion car file has been found!")
 
     while True:
@@ -115,8 +122,14 @@ else:
     LOAD_PREV_CHAMPION = False
 
 # ===================================================================================================================
+HEADLESS_TRAINING = options.headless and TRAIN
+if HEADLESS_TRAINING:
+    signal.signal(signal.SIGINT, stop_training)
+    print(f"Training on {TRACK} in headless mode. Press Ctrl+C to stop.", flush=True)
+
 # INITIALISE GAME AND CLOCK
-py.init()
+if not HEADLESS_TRAINING:
+    py.init()
 if TRACK == "original":
     map = py.transform.scale(py.image.load(ASSETS_DIR / "test_map.png"), (WIDTH, HEIGHT))
     track_border = py.transform.scale(py.image.load(ASSETS_DIR / "test_map_border.png"), (WIDTH, HEIGHT))
@@ -129,9 +142,10 @@ else:
     WIDTH, HEIGHT = map.get_size()
     NO_OF_CHECKPOINTS = len(checkpoints)
 
-screen = py.display.set_mode((WIDTH, HEIGHT))
-py.display.set_caption(f"Racing Cars - {TRACK}")
-clock = py.time.Clock()
+if not HEADLESS_TRAINING:
+    screen = py.display.set_mode((WIDTH, HEIGHT))
+    py.display.set_caption(f"Racing Cars - {TRACK}")
+    clock = py.time.Clock()
 # ===================================================================================================================
 # === GET CARS ===
 CHAMPION = None
@@ -159,7 +173,7 @@ else:
 # === GAME LOOP ===
 while RUN:
     # INPUT(EVENTS)
-    for e in py.event.get():
+    for e in (() if HEADLESS_TRAINING else py.event.get()):
         # Handle quit event
         if e.type == py.QUIT:
             RUN = False
@@ -190,6 +204,8 @@ while RUN:
 
         # Move the car using these output values
         u.move_ai(c, outputs, 0.5)
+        c.update_image()
+
 
         #Check for collision
         if c.collide_mask(track_border_mask) is not None:
@@ -228,6 +244,14 @@ while RUN:
         if CHAMPION.score > 0:
             BEST_SCORE, BEST_LAP_TIME = u.save_champion(CHAMPION, BEST_SCORE, BEST_LAP_TIME, LAP_TIME, GENERATION, SAVE_FILE)
 
+        if HEADLESS_TRAINING:
+            lap = f"{LAP_TIME:.2f}s" if LAP_TIME is not None else "incomplete"
+            print(
+                f"Generation {GENERATION}: {FRAME} frames, score {CHAMPION.score}, "
+                f"lap {lap}, best saved score {BEST_SCORE}",
+                flush=True,
+            )
+
         # If none reached first checkpoint, randomise until one does.
         if CHAMPION.score == 0:
             print("No cars reached the first checkpoint! Generating fresh random cars...")
@@ -251,6 +275,9 @@ while RUN:
         # Reset champion car to start
         cars[0].reset_attr()
         FRAME = 0
+
+    if HEADLESS_TRAINING:
+        continue
 
     # Every frame, clear cars first, then draw new ones
     screen.fill((0,0,0))
@@ -286,4 +313,7 @@ if TRAIN and len(cars) > 0:
             SAVE_FILE
         )
 
-py.quit()
+if HEADLESS_TRAINING:
+    print(f"Training stopped. Best saved score: {BEST_SCORE}.", flush=True)
+else:
+    py.quit()
