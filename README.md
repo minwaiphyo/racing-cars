@@ -27,7 +27,7 @@ python.exe .\racing_game.py --track harbor-chicane --car lime
 | `--car` | `classic`, `crimson`, `lime` | `classic` |
 | `--headless` | Train without a window or a real-time frame cap | Off |
 
-Liveries share the same handling, collision shape, and track-specific champion save. If the selected track has no save, fresh training starts automatically. In interactive mode, a saved champion triggers a mode selection in the terminal before the game window opens.
+Liveries share the same handling, collision shape, and track-specific champion save. If the selected track has no save, fresh training starts automatically. When a saved champion exists, both launch modes prompt for a mode in the terminal.
 
 | Key | Mode | Behavior |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ During interactive training, press **Space** to switch to replay once a champion
 python.exe .\racing_game.py --headless --track ridge-loop
 ```
 
-Headless mode logs each generation in the terminal. It automatically resumes the selected track's saved champion if one exists, or starts fresh. Press **Ctrl+C** to stop and let the trainer save any improvement. To replay the champion, launch the same track without `--headless` and choose **W**.
+With a saved champion, **R** resets and **C** continues training without a window. **W** opens the replay window so you can watch the champion. With no saved champion, fresh headless training starts automatically. Headless mode logs each generation in the terminal. Press **Ctrl+C** to stop and save any improvement.
 
 The simulation uses the same rules in both modes. Only interactive mode waits for the 60 FPS cap. Lap times in either mode still use simulation frames divided by 60.
 

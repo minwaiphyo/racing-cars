@@ -91,12 +91,7 @@ TEST_MAP_CHECKPOINTS = [
 # ===================================================================================================================
 # === PROMPT USER WHAT MODE TO GO IN ===
 print("===== RACING CARS ======\n")
-if options.headless:
-    signal.signal(signal.SIGINT, stop_training)
-    LOAD_PREV_CHAMPION = SAVE_FILE.exists()
-    mode = "Resuming from the saved champion" if LOAD_PREV_CHAMPION else "Starting fresh training"
-    print(f"{mode} on {TRACK} in headless mode. Press Ctrl+C to stop.", flush=True)
-elif os.path.exists(SAVE_FILE):
+if SAVE_FILE.exists():
     print("A champion car file has been found!")
 
     while True:
@@ -127,8 +122,13 @@ else:
     LOAD_PREV_CHAMPION = False
 
 # ===================================================================================================================
+HEADLESS_TRAINING = options.headless and TRAIN
+if HEADLESS_TRAINING:
+    signal.signal(signal.SIGINT, stop_training)
+    print(f"Training on {TRACK} in headless mode. Press Ctrl+C to stop.", flush=True)
+
 # INITIALISE GAME AND CLOCK
-if not options.headless:
+if not HEADLESS_TRAINING:
     py.init()
 if TRACK == "original":
     map = py.transform.scale(py.image.load(ASSETS_DIR / "test_map.png"), (WIDTH, HEIGHT))
@@ -142,7 +142,7 @@ else:
     WIDTH, HEIGHT = map.get_size()
     NO_OF_CHECKPOINTS = len(checkpoints)
 
-if not options.headless:
+if not HEADLESS_TRAINING:
     screen = py.display.set_mode((WIDTH, HEIGHT))
     py.display.set_caption(f"Racing Cars - {TRACK}")
     clock = py.time.Clock()
@@ -173,7 +173,7 @@ else:
 # === GAME LOOP ===
 while RUN:
     # INPUT(EVENTS)
-    for e in (() if options.headless else py.event.get()):
+    for e in (() if HEADLESS_TRAINING else py.event.get()):
         # Handle quit event
         if e.type == py.QUIT:
             RUN = False
@@ -244,7 +244,7 @@ while RUN:
         if CHAMPION.score > 0:
             BEST_SCORE, BEST_LAP_TIME = u.save_champion(CHAMPION, BEST_SCORE, BEST_LAP_TIME, LAP_TIME, GENERATION, SAVE_FILE)
 
-        if options.headless:
+        if HEADLESS_TRAINING:
             lap = f"{LAP_TIME:.2f}s" if LAP_TIME is not None else "incomplete"
             print(
                 f"Generation {GENERATION}: {FRAME} frames, score {CHAMPION.score}, "
@@ -276,7 +276,7 @@ while RUN:
         cars[0].reset_attr()
         FRAME = 0
 
-    if options.headless:
+    if HEADLESS_TRAINING:
         continue
 
     # Every frame, clear cars first, then draw new ones
@@ -313,7 +313,7 @@ if TRAIN and len(cars) > 0:
             SAVE_FILE
         )
 
-if options.headless:
+if HEADLESS_TRAINING:
     print(f"Training stopped. Best saved score: {BEST_SCORE}.", flush=True)
 else:
     py.quit()
